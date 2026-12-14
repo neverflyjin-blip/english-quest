@@ -52,24 +52,36 @@
     "title": "Listen: which colour?"
    },
    {
+    "type": "fill",
+    "title": "What colour is it?"
+   },
+   {
+    "type": "learn",
+    "title": "Rule: -teen or -ty?"
+   },
+   {
     "type": "listenpick",
     "title": "Listen: which number?"
    },
    {
-    "type": "words",
-    "title": "Feelings"
-   },
-   {
     "type": "learn",
-    "title": "Mini lesson: am · is · are"
+    "title": "Rule: am · is · are"
    },
    {
     "type": "fill",
     "title": "am, is or are?"
    },
    {
+    "type": "truefalse",
+    "title": "Grammar detective"
+   },
+   {
     "type": "order",
     "title": "Sentence builder"
+   },
+   {
+    "type": "words",
+    "title": "Feelings"
    },
    {
     "type": "listen",
@@ -81,7 +93,11 @@
    },
    {
     "type": "learn",
-    "title": "Mini lesson: have got · has got"
+    "title": "Rule: have got · has got"
+   },
+   {
+    "type": "fill",
+    "title": "have got or has got?"
    },
    {
     "type": "truefalse",
