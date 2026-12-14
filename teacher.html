@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>English Quest · Öğretmen</title><script src="config.js"></script>
+<style>
+/* Teacher view: calm, exact. One card per student and mission, newest activity first. */
+:root{color-scheme:light dark;--bg:light-dark(#F3F6FA,#0E1A2B);--card:light-dark(#FFFFFF,#16263D);--ink:light-dark(#14213D,#EAF2FF);--soft:light-dark(#4A5874,#A9B8D3);--line:light-dark(#D7E2EE,#2A3D5A);--sky:light-dark(#2E8FEA,#3A9BF0);--ok:light-dark(#137A5B,#4AD3A3);--warn:light-dark(#B4441F,#FF9C7A);--okbg:light-dark(#D6F3EE,#123B33)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,'Liberation Sans',sans-serif}
+h1,h2,h3{margin:0;line-height:1.15}h1{font-size:28px}h2{font-size:22px}h3{font-size:18px}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.muted{color:var(--soft)}.small{font-size:14px}
+input,button{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);padding:0 14px;background:var(--card);color:var(--ink)}
+button{font-weight:700;cursor:pointer}button.pri{background:var(--sky);border-color:var(--sky);color:#fff}
+.bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--sky)}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;border:2px solid currentColor;white-space:nowrap}
+.done{color:var(--ok)}.prog{color:var(--sky)}.idle{color:var(--warn)}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.st{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.st.ok{background:var(--okbg)}
+.st b{display:block}
+.writing{background:light-dark(#FFF4D1,#3A3216);border-radius:12px;padding:10px 14px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.t{white-space:nowrap;color:var(--soft)}
+.err{color:var(--warn);font-weight:700}
+</style></head><body><div class="wrap">
+<div class="top"><div><h1>English Quest · Öğretmen</h1><p class="muted small" id="sub" style="margin:4px 0 0">Öğrencilerin ödev ilerlemesi</p></div><div id="ctl"></div></div>
+<div id="app"><div class="card"><form id="login"><h2 style="margin-bottom:10px">Giriş</h2><p class="muted" style="margin-top:0">Kayıt tablosundaki <b>teacher_pin</b> değerini gir.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" required><button class="pri">Aç</button></div><p id="lerr" class="err"></p></form></div></div>
+</div>
+<script>
+{
+const API=(window.EQ_API||'').trim();
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let META={},timer=null;
+const ago=t=>{const d=new Date(t);if(isNaN(d))return '';const m=Math.round((Date.now()-d)/60000);if(m<1)return 'az önce';if(m<60)return m+' dk önce';const h=Math.round(m/60);if(h<24)return h+' saat önce';return Math.round(h/24)+' gün önce'};
+const fmt=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+async function meta(){try{const r=await fetch('missions-meta.json',{cache:'no-store'});META=await r.json()}catch(e){META={}}}
+async function load(pin){
+  const r=await fetch(API+'?action=teacher&pin='+encodeURIComponent(pin),{cache:'no-store'});return r.json();
+}
+function render(d){
+  const prog=(d.progress||[]).slice().sort((a,b)=>new Date(b.updated)-new Date(a.updated));
+  const cards=prog.map(p=>{
+    const m=META[p.mission]||{title:p.mission,tasks:[]};const total=+p.total||m.tasks.length||1;const step=Math.min(+p.step||0,total);
+    const done=p.status==='done';const idleDays=(Date.now()-new Date(p.updated))/864e5;
+    const tag=done?`<span class="tag done">Tamamlandı ✓ ${esc(fmt(p.completed))}</span>`:idleDays>3?`<span class="tag idle">${Math.floor(idleDays)} gündür girmedi</span>`:`<span class="tag prog">Devam ediyor</span>`;
+    const steps=(m.tasks.length?m.tasks:Array.from({length:total},()=>({title:''}))).map((t,i)=>{const mis=(p.misses||{})[i]||0;const passed=done||i<step;return `<div class="st ${passed?'ok':''}"><b>${i+1}. ${esc(t.title||'')}</b>${passed?'✓':'·'} ${mis?`${mis} yanlış deneme`:passed?'hatasız':''}</div>`}).join('');
+    const w=Object.values(p.writing||{}).filter(Boolean);
+    return `<div class="card"><div class="top" style="margin:0"><div><h2>${esc(p.student)} · ${esc(m.title)}</h2><p class="muted small" style="margin:4px 0 0">Son hareket: ${esc(ago(p.updated))} (${esc(fmt(p.updated))})</p></div>${tag}</div>
+      <div class="bar" role="img" aria-label="${step} / ${total} adım"><i style="width:${done?100:Math.round(step/total*100)}%"></i></div><p class="small muted" style="margin:0">${done?total:step} / ${total} adım</p>
+      <div class="steps">${steps}</div>${w.length?`<div class="writing"><b>Yazdıkları:</b> ${esc(w.join(' · '))}</div>`:''}</div>`;
+  }).join('')||'<div class="card">Henüz kayıt yok. Öğrenci ödeve başladığında burada görünecek.</div>';
+  const ev=(d.events||[]).slice(0,40).map(e=>`<tr><td class="t">${esc(fmt(e.time))}</td><td>${esc(e.student)}</td><td>${esc((META[e.mission]||{}).title||e.mission)}</td><td>${e.step&&e.event!=='mission done'?esc('Adım '+e.step):''}</td><td>${esc(e.event==='step done'?'Adımı bitirdi':e.event==='mission done'?'Görevi tamamladı 🏁':e.event)}${e.detail?`<br><span class="muted">${esc(String(e.detail).replace('mistakes:','yanlış deneme:'))}</span>`:''}</td></tr>`).join('');
+  $('#app').innerHTML=cards+`<div class="card"><h2 style="margin-bottom:8px">Son hareketler</h2>${ev?`<div style="overflow-x:auto"><table><thead><tr><th>Zaman</th><th>Öğrenci</th><th>Görev</th><th>Adım</th><th>Olay</th></tr></thead><tbody>${ev}</tbody></table></div>`:'<p class="muted">Henüz hareket yok.</p>'}</div>`;
+  $('#sub').textContent='Güncellendi: '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+' · her dakika yenilenir';
+}
+async function open(pin){
+  if(!API){$('#lerr').textContent='Site henüz kayıt servisine bağlanmadı (config.js).';return}
+  try{const d=await load(pin);if(!d.ok){try{sessionStorage.removeItem('eq-pin')}catch(e){};const le=$('#lerr');if(le)le.textContent=d.error==='bad_pin'?'PIN yanlış.':'Hata: '+d.error;return}
+    try{sessionStorage.setItem('eq-pin',pin)}catch(e){}
+    render(d);$('#ctl').innerHTML='<button id="ref">Yenile</button> <button id="out">Çıkış</button>';
+    $('#ref').onclick=()=>open(pin);$('#out').onclick=()=>{try{sessionStorage.removeItem('eq-pin')}catch(e){};location.reload()};
+    clearTimeout(timer);timer=setTimeout(()=>open(pin),60000);
+  }catch(e){const le=$('#lerr');if(le)le.textContent='Bağlanılamadı. İnternetini kontrol et.';else $('#sub').textContent='Yenilenemedi, tekrar denenecek'; clearTimeout(timer);timer=setTimeout(()=>open(pin),60000)}
+}
+$('#login').addEventListener('submit',e=>{e.preventDefault();open($('#pin').value.trim())});
+meta().then(()=>{let p=null;try{p=sessionStorage.getItem('eq-pin')}catch(e){}if(p)open(p)});
+}
+</script></body></html>

@@ -1,0 +1,43 @@
+{
+ "m1": {
+  "title": "Mission 1 · Hello, I’m Ali Murat!",
+  "tasks": [
+   {
+    "type": "words",
+    "title": "New words"
+   },
+   {
+    "type": "listenpick",
+    "title": "Listen and tap"
+   },
+   {
+    "type": "match",
+    "title": "Word → picture"
+   },
+   {
+    "type": "learn",
+    "title": "Mini lesson: I am · It is"
+   },
+   {
+    "type": "fill",
+    "title": "Fill the gaps"
+   },
+   {
+    "type": "order",
+    "title": "Sentence builder"
+   },
+   {
+    "type": "listen",
+    "title": "Meet Leo"
+   },
+   {
+    "type": "write",
+    "title": "Now it’s YOUR turn"
+   },
+   {
+    "type": "speak",
+    "title": "Send your voice message"
+   }
+  ]
+ }
+}

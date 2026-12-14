@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Quest · Missions</title><script src="config.js"></script><meta name="claude:search" content="Interactive English homework missions for a young learner: listen to a short recording and answer, match questions and answers, fill in gaps from a word bank, write your own short script and send a voice message. One step at a time with instant feedback and XP. Bright game-like cards."><style>
+/* VOICE: friendly game for an 11-year-old; one clear thing to do per screen, short words, big buttons.
+   IDEA: a level in a mobile game: progress dots on top, one challenge card, a big "Next" button.
+   PICTURE: the challenge card itself, filling the first screen.
+   COLOUR and TYPE: sky blue top band, white cards, coral and sun accents; Arial throughout, bold headings.
+   LAYOUT: one column, max 760px; mission list at #, each mission at #m1, #m2… */
+:root{color-scheme:light dark;--bg:light-dark(#E6F3FF,#0E1A2B);--sky:light-dark(#2E8FEA,#2B7FD4);--card:light-dark(#FFFFFF,#16263D);--ink:light-dark(#14213D,#EAF2FF);--soft:light-dark(#4A5874,#A9B8D3);--line:light-dark(#C9DDF2,#2A3D5A);--coral:light-dark(#D9481F,#FF7A59);--sun:#FFC845;--ok:light-dark(#137A5B,#4AD3A3);--okbg:light-dark(#D6F3EE,#123B33);--nobg:light-dark(#FFE1D6,#3F2219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Arial,Helvetica,'Liberation Sans',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Arial,Helvetica,'Liberation Sans',sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+button,input{font:inherit;font-size:17px;color:inherit}
+button{min-height:48px;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:0 18px;font-weight:800;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--sky);color:#fff;padding:22px 0 30px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:clamp(26px,5vw,38px)}
+.top a{color:#fff;font-weight:800;text-decoration:none}
+.xp{font-weight:700;background:var(--sun);color:#14213D;border-radius:999px;padding:6px 16px;font-size:18px;white-space:nowrap}
+.dots{display:flex;gap:8px;margin-top:16px}
+.dots span{flex:1;height:10px;border-radius:999px;background:rgba(255,255,255,.3)}
+.dots span.on{background:var(--sun)}
+main{margin-top:-14px;padding-bottom:60px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px;margin-bottom:16px}
+.card h2{font-size:26px;margin-bottom:6px}
+.tr{color:var(--soft);font-size:15px;margin:0 0 16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin:8px 0 18px}
+.opt{min-height:64px;font-size:18px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s}
+.opt .e{font-size:30px}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--coral);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.q{font-weight:800;margin:6px 0 0}
+audio{width:100%;margin:6px 0 16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cols div{display:flex;flex-direction:column;gap:10px}
+.cols button{text-align:left;min-height:56px;padding:8px 14px}
+.cols button.sel{border-color:var(--sky);box-shadow:0 0 0 3px var(--sky)}
+.cols button.done{background:var(--okbg);border-color:var(--ok);cursor:default}
+.gap{display:inline-block;min-width:90px;border-bottom:3px solid var(--sky);text-align:center;font-weight:800;padding:0 6px;margin:0 4px;cursor:pointer}
+.gap.ok{border-color:var(--ok);color:var(--ok)}
+.gap.cur{background:light-dark(#EAF4FF,#1D3556)}
+.sent{font-size:19px;margin:0 0 14px;line-height:2}
+.bank{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.bank button{background:var(--sun);color:#14213D;border-color:var(--sun)}
+.wl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:18px}
+.wl input{flex:1;min-width:140px;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--card)}
+.script{background:light-dark(#FFF4D1,#3A3216);border-radius:18px;padding:16px 18px;font-size:19px;line-height:1.7;margin-top:8px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 16px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-size:18px}
+.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--sky);color:#fff;display:grid;place-items:center;font-weight:700}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:6px}
+.go{background:var(--coral);border-color:var(--coral);color:#fff;font-size:19px;padding:0 26px;min-height:56px}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.msg{font-weight:800;min-height:26px;margin:0}
+.msg.ok{color:var(--ok)}
+.list a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.list h2{font-size:24px}
+.grp{margin:26px 0 12px;font-size:22px}
+.list .xp{flex:none}
+.big{font-size:72px;text-align:center;line-height:1.1;animation:pop .6s ease-out}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.center{text-align:center}
+.lp{border-left:5px solid var(--sky);padding:4px 0 4px 14px;margin:0 0 16px}
+.lp b{font-weight:700;font-size:21px}
+.lp p{margin:2px 0;color:var(--soft);font-size:15px}
+.lp q{display:block;quotes:none;font-size:18px;font-weight:700;margin-top:4px}
+.read{background:light-dark(#F4F9FF,#122238);border-radius:18px;padding:16px 18px;font-size:18px;line-height:1.7;margin-bottom:18px}
+.tf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.tf span{font-size:18px;flex:1;min-width:200px}
+.tf .b{display:flex;gap:8px}
+.tf button.right{background:var(--okbg);border-color:var(--ok)}
+.ans{min-height:58px;border:2px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.ans.ok{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips button,.ans button{min-height:44px;font-size:17px}
+.ans button{background:light-dark(#EAF4FF,#1D3556)}
+.time{font-size:15px;opacity:.9}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.wcard{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative}
+.wcard .e{font-size:44px;line-height:1.1}.wcard b{font-size:20px}
+.wcard .spk{position:absolute;top:6px;right:8px;font-size:14px;opacity:.7}
+.wcard.heard{background:var(--okbg);border-color:var(--ok)}
+.pick{grid-template-columns:repeat(2,minmax(0,1fr))}.pick .opt{min-height:100px;flex-direction:column}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.spkb{min-height:36px;padding:0 10px;margin-left:6px;font-size:16px;vertical-align:middle}
+
+@media(max-width:560px){.cols{grid-template-columns:1fr 1fr}.cols button{font-size:15px}}
+</style>
+<div id="app"><header class="top"><div class="wrap"><h1>English Quest</h1></div></header></div>
+<script id="data" type="application/json">{"student":"Ali Murat","panel":"https://claude.ai/artifact/FnVKu5rSKYWCyfaLbETerQ","missions":[{"id":"m1","title":"Mission 1 · Hello, I’m Ali Murat!","xp":10,"open":true,"lesson":"Demo lesson","time":"30–40 min","intro":"Learn 10 new words and say “I am 11 years old” like a pro!","tasks":[{"type":"words","title":"New words 🔊","tr":"Her kartın üstüne dokun ve kelimeyi dinle. Sesli tekrar et! Hepsini dinleyince devam edebilirsin.","words":[["sun","☀️","audio/w-sun.mp3"],["cloud","☁️","audio/w-cloud.mp3"],["rain","🌧️","audio/w-rain.mp3"],["tree","🌳","audio/w-tree.mp3"],["flower","🌸","audio/w-flower.mp3"],["cat","🐈","audio/w-cat.mp3"],["dog","🐕","audio/w-dog.mp3"],["bird","🐦","audio/w-bird.mp3"],["ball","⚽","audio/w-ball.mp3"],["bike","🚲","audio/w-bike.mp3"]]},{"type":"listenpick","title":"Listen and tap 👂","tr":"Kelimeyi dinle ve doğru resme dokun. İstediğin kadar tekrar dinleyebilirsin.","items":[{"audio":"audio/w-cat.mp3","o":[["bird","🐦"],["cloud","☁️"],["cat","🐈"],["ball","⚽"]],"a":2},{"audio":"audio/w-sun.mp3","o":[["sun","☀️"],["tree","🌳"],["dog","🐕"],["rain","🌧️"]],"a":0},{"audio":"audio/w-bike.mp3","o":[["dog","🐕"],["rain","🌧️"],["bike","🚲"],["tree","🌳"]],"a":2},{"audio":"audio/w-cloud.mp3","o":[["cloud","☁️"],["bird","🐦"],["dog","🐕"],["cat","🐈"]],"a":0},{"audio":"audio/w-dog.mp3","o":[["ball","⚽"],["tree","🌳"],["rain","🌧️"],["dog","🐕"]],"a":3},{"audio":"audio/w-flower.mp3","o":[["sun","☀️"],["flower","🌸"],["cloud","☁️"],["bike","🚲"]],"a":1},{"audio":"audio/w-rain.mp3","o":[["rain","🌧️"],["sun","☀️"],["cat","🐈"],["cloud","☁️"]],"a":0},{"audio":"audio/w-ball.mp3","o":[["dog","🐕"],["ball","⚽"],["flower","🌸"],["bike","🚲"]],"a":1},{"audio":"audio/w-tree.mp3","o":[["tree","🌳"],["dog","🐕"],["cat","🐈"],["cloud","☁️"]],"a":0},{"audio":"audio/w-bird.mp3","o":[["bird","🐦"],["dog","🐕"],["cloud","☁️"],["bike","🚲"]],"a":0}]},{"type":"match","title":"Word → picture 🧩","tr":"Soldan kelimeyi, sağdan resmini seç.","pairs":[["sun","☀️"],["cloud","☁️"],["tree","🌳"],["cat","🐈"],["dog","🐕"],["bird","🐦"],["ball","⚽"],["bike","🚲"]]},{"type":"learn","title":"Mini lesson: I am · It is 💡","tr":"Oku ve 🔊 ile dinle. Sonra yüksek sesle tekrar et.","points":[["I am = I’m","‘Ben …’ demek için. İngilizcede ‘am’ kelimesi şart, unutma!","I am 11 years old.   ✔  (I 11 year old ✘)","audio/s-iam11.mp3"],["… years old","Yaş söylerken: sayı + years old. ‘years’ sonunda -s var!","She is 9 years old.","audio/s-years.mp3"],["It is = It’s","Bir şeyi gösterirken: ‘Bu bir …’","It is a cat. It is a tree.","audio/s-itcat.mp3"],["a + kelime","Tek bir şey için kelimenin önüne ‘a’ gelir.","a cat · a dog · a ball","audio/s-a.mp3"]]},{"type":"fill","title":"Fill the gaps ✏️","tr":"Boşluğa dokun, sonra doğru kelimeyi seç. Kelimeleri tekrar kullanabilirsin.","items":[["I","am","Ali Murat."],["I","am","from Turkey."],["I am 11","years","old."],["It","is","a cat."],["It","is","a big tree."],["My name","is","Leo."],["It","is","a dog."]],"bank":["am","is","years","old"]},{"type":"order","title":"Sentence builder 🧱","tr":"Kelimelere doğru sırayla dokun ve cümleyi kur.","items":[["I","am","11","years","old."],["My","name","is","Ali Murat."],["It","is","a","cat."],["I","am","from","Turkey."],["I","like","the","sun."],["It","is","a","big","tree."]]},{"type":"listen","title":"Meet Leo 🎧","tr":"Leo’yu dinle ve soruları cevapla. Tekrar tekrar dinleyebilirsin.","audio":"audio/m1-leo2.mp3","questions":[{"q":"How old is Leo?","o":[["10",""],["11",""],["12",""]],"a":1},{"q":"Where is he from?","o":[["Ankara","🇹🇷"],["London","🇬🇧"],["Paris","🇫🇷"]],"a":1},{"q":"What pet has he got?","o":[["a dog","🐕"],["a bird","🐦"],["a cat","🐈"]],"a":2},{"q":"What does he like?","o":[["the sun","☀️"],["the rain","🌧️"],["the snow","❄️"]],"a":0}]},{"type":"write","title":"Now it’s YOUR turn 📝","tr":"Cümleleri kendin için tamamla. Kelime kartlarından da seçebilirsin.","lines":[["My name is",""],["I am","years old."],["I am from",""],["I like",""],["I have",""]]},{"type":"speak","title":"Send your voice message 🎤","tr":"Cümlelerini ve bugünkü 10 kelimeyi sesli söyle, WhatsApp’tan öğretmenine gönder.","steps":["Read your sentences aloud three times.","Then say today’s words: sun, cloud, rain, tree, flower, cat, dog, bird, ball, bike.","Open WhatsApp and choose your teacher’s chat.","Hold the 🎤 button, say your sentences and the 10 words."]}]}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let M=null,step=0,st={};
+const API=(window.EQ_API||'').trim();
+const params=new URLSearchParams(location.search);
+let KEY=params.get('s')||store.get('eq-key')||'';
+if(params.get('s'))store.set('eq-key',KEY);
+let misses={},evq=[],saveT=null,saveState='';
+function miss(){if(!M)return;misses[step]=(misses[step]||0)+1;store.set('m2-'+M.id,misses)}
+function logEv(event,detail){if(!M)return;evq.push({step,task:(M.tasks[step]||{}).type||'',event,detail:detail||''})}
+function payload(id,status){const m=D.missions.find(x=>x.id===id);const p=store.get('p2-'+id)||{};const done=!!store.get('d2-'+id);return {action:'save',key:KEY,mission:id,step:done?m.tasks.length:(p.step||0),total:m.tasks.length,status:done?'done':'progress',state:{step:p.step||0,st:p.st||{},writing:store.get('w2-'+id)||{},misses:store.get('m2-'+id)||{},sent:!!store.get('s2-'+id),done},events:evq.splice(0)}}
+function setSync(t){saveState=t;const e=document.getElementById('sync');if(e)e.textContent=t}
+async function post(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()}
+function queueSave(now){if(!API||!KEY||!M)return;store.set('u2-'+M.id,Date.now());const id=M.id;clearTimeout(saveT);saveT=setTimeout(()=>send(id),now?0:1500)}
+async function send(id){const body=payload(id);store.set('pending-'+id,body);setSync('Saving…');
+  try{const j=await post(body);if(j.ok){store.set('pending-'+id,null);setSync('✓ Saved')}else setSync('Not saved')}catch(e){setSync('Offline · will save later')}}
+async function flushPending(){if(!API||!KEY)return;for(const m of D.missions){const b=store.get('pending-'+m.id);if(b){try{const j=await post(b);if(j.ok)store.set('pending-'+m.id,null)}catch(e){}}}}
+async function pull(){if(!API||!KEY)return false;let changed=false;try{const r=await fetch(API+'?action=load&key='+encodeURIComponent(KEY));const j=await r.json();if(!j.ok)return false;
+  for(const [id,p] of Object.entries(j.progress||{})){const s=p.state||{};const remote=Date.parse(p.updated)||0;const local=store.get('u2-'+id)||0;
+    if(remote>local+1000&&!store.get('pending-'+id)){store.set('p2-'+id,s.done?null:{step:s.step||0,st:s.st||{}});store.set('d2-'+id,!!s.done||p.status==='done');store.set('w2-'+id,s.writing||{});store.set('m2-'+id,s.misses||{});store.set('s2-'+id,!!s.sent);store.set('u2-'+id,remote);changed=true}}}catch(e){}return changed}
+
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function restart(id){store.set('p2-'+id,null);store.set('d2-'+id,null);store.set('s2-'+id,null);store.set('m2-'+id,null);store.set('l2-'+id,null);home()}
+function home(){
+  const open=D.missions.filter(m=>m.open);
+  const card=m=>{const done=store.get('d2-'+m.id),p=store.get('p2-'+m.id);const tag=done?'✓ Done':p?`▶ Continue · step ${p.step+1}/${m.tasks.length}`:'+'+m.xp+' XP';return `<div class="card"><a href="#${esc(m.id)}"><div>${m.lesson?`<p class="tr" style="margin:0 0 4px">📚 ${esc(m.lesson)} homework</p>`:''}<h2>${esc(m.title)}</h2><p class="tr" style="margin:6px 0 0">${esc(m.intro)}</p><p class="tr" style="margin:4px 0 0">⏱ ${esc(m.time||'')} · ${m.tasks.length} steps</p></div><span class="xp">${tag}</span></a>${p||done?`<button class="restart" data-r="${esc(m.id)}" style="margin-top:12px">↺ Start again</button>`:''}</div>`};
+  const hw=open.filter(m=>m.lesson).slice().reverse(),ex=open.filter(m=>!m.lesson);
+  $('#app').innerHTML=`<header class="top"><div class="wrap"><div class="row"><a href="${esc(D.panel)}" target="_top">← English Quest</a></div><h1 style="margin-top:10px">${esc(D.student)}’s missions</h1><p style="margin:6px 0 0">${KEY?'Choose a mission. Your progress is saved, so you can stop and continue later.':'Bu sayfayı öğretmeninin gönderdiği kendi bağlantınla aç, yoksa ilerlemen öğretmenine gitmez.'}</p></div></header><main class="wrap list"><h2 class="grp">📚 Lesson homework</h2>${hw.map(card).join('')||'<div class="card">No homework yet. See you in the next lesson! 👋</div>'}${ex.length?`<h2 class="grp">⭐ Extra missions</h2>${ex.map(card).join('')}`:''}</main>`;
+}
+function shell(inner,canGo){
+  const n=M.tasks.length;
+  store.set('p2-'+M.id,{step,st});
+  $('#app').innerHTML=`<header class="top"><div class="wrap"><div class="row"><a href="#">← Missions</a><span class="xp">+${M.xp} XP</span></div><h1 style="margin-top:10px">${esc(M.title)}</h1><p class="time" style="margin:4px 0 0">Step ${step+1} of ${n} · ⏱ ${esc(M.time||'')} <span id="sync" style="margin-left:8px">${esc(saveState)}</span></p><div class="dots" aria-label="Step ${step+1} of ${n}">${M.tasks.map((t,i)=>`<span class="${i<=step?'on':''}"></span>`).join('')}</div></div></header><main class="wrap"><div class="card" id="task">${inner}</div><div class="nav"><button id="back" ${step===0?'style="visibility:hidden"':''}>← Back</button><button class="go" id="next" ${canGo?'':'disabled'}>${step===n-1?'Finish 🏁':'Next →'}</button></div></main>`;
+  $('#back').onclick=()=>{step--;draw()};
+  $('#next').onclick=()=>{const lk='l2-'+M.id,lg=store.get(lk)||[];if(!lg.includes(step)){lg.push(step);store.set(lk,lg);logEv('step done','mistakes: '+(misses[step]||0))}step++;draw();queueSave()};
+}
+const unlock=()=>{const b=$('#next');if(b)b.disabled=false};
+const head=t=>`<h2>${esc(t.title)}</h2><p class="tr">${esc(t.tr)}</p>`;
+
+function listen(t){
+  const s=st[step]||(st[step]={ok:t.questions.map(()=>false)});
+  shell(head(t)+`<audio controls preload="metadata" src="${esc(t.audio)}"></audio>`+t.questions.map((q,i)=>`<p class="q">${i+1}. ${esc(q.q)}</p><div class="opts" data-q="${i}">${q.o.map((o,j)=>`<button class="opt ${s.ok[i]&&j===q.a?'right':''}" data-j="${j}">${o[1]?`<span class="e" aria-hidden="true">${o[1]}</span>`:''}${esc(o[0])}</button>`).join('')}</div>`).join('')+`<p class="msg ok" id="msg">${s.ok.every(Boolean)?'Great listening! 🎉':''}</p>`,s.ok.every(Boolean));
+  $('#task').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.parentElement.dataset.q,j=+b.dataset.j,q=t.questions[i];
+    if(j===q.a){b.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.remove('wrong'));b.classList.add('right');s.ok[i]=true;if(s.ok.every(Boolean)){$('#msg').textContent='Great listening! 🎉';unlock()}}
+    else{miss();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong')}});
+}
+function match(t){
+  const s=st[step]||(st[step]={done:[],order:shuffle(t.pairs.map((p,i)=>i)),sel:null});
+  const render=()=>{
+    const all=s.done.length===t.pairs.length;
+    shell(head(t)+`<div class="cols"><div>${t.pairs.map((p,i)=>`<button data-l="${i}" class="${s.done.includes(i)?'done':''} ${s.sel===i?'sel':''}">${esc(p[0])}</button>`).join('')}</div><div>${s.order.map(i=>`<button data-r="${i}" class="${s.done.includes(i)?'done':''}">${esc(t.pairs[i][1])}</button>`).join('')}</div></div><p class="msg ok" style="margin-top:14px">${all?'Perfect match! 🎉':''}</p>`,all);
+    $('#task').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('done'))return;
+      if(b.dataset.l!==undefined){s.sel=+b.dataset.l;render()}
+      else if(b.dataset.r!==undefined&&s.sel!==null){const r=+b.dataset.r;if(r===s.sel){s.done.push(r);s.sel=null;render()}else{miss();b.classList.remove('wrong');void b.offsetWidth;b.style.animation='shake .3s';setTimeout(()=>b.style.animation='',320)}}});
+  };render();
+}
+function fill(t){
+  const s=st[step]||(st[step]={ok:t.items.map(()=>false),cur:0});
+  const render=()=>{
+    const all=s.ok.every(Boolean);
+    shell(head(t)+t.items.map((it,i)=>`<p class="sent">${i+1}. ${esc(it[0])} <span class="gap ${s.ok[i]?'ok':''} ${!s.ok[i]&&s.cur===i?'cur':''}" data-g="${i}" role="button" tabindex="0">${s.ok[i]?esc(it[1]):'&nbsp;?&nbsp;'}</span> ${esc(it[2])}</p>`).join('')+`<div class="bank">${t.bank.map(w=>`<button data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><p class="msg ok" id="msg" style="margin-top:14px">${all?'Well done! 🎉':''}</p>`,all);
+    $('#task').addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g){s.cur=+g.dataset.g;render();return}
+      const b=e.target.closest('[data-w]');if(!b)return;const i=s.cur;if(i==null||s.ok[i])return;
+      if(b.dataset.w===t.items[i][1]){s.ok[i]=true;s.cur=s.ok.findIndex(x=>!x);if(s.cur<0)s.cur=null;render()}
+      else{miss();b.style.animation='shake .3s';setTimeout(()=>b.style.animation='',320)}});
+  };render();
+}
+function write(t){
+  const key='w2-'+M.id,saved=store.get(key)||{};
+  const text=()=>t.lines.map((l,i)=>{const v=(saved[i]||'').trim();if(!v)return '';const post=l[1]==='because …'?'':(l[1]?' '+l[1]:'');return `${l[0]} ${v}${post}`.replace(/\s+([.!?])/g,'$1').replace(/([^.!?])$/,'$1.')}).filter(Boolean).join(' ');
+  const filled=()=>t.lines.filter((l,i)=>(saved[i]||'').trim()).length;
+  shell(head(t)+t.lines.map((l,i)=>`<label class="wl"><span>${esc(l[0])}</span><input data-i="${i}" value="${esc(saved[i]||'')}" placeholder="${l[1]==='because …'?'football because it’s fun':'…'}" autocomplete="off"><span>${l[1]&&l[1]!=='because …'?esc(l[1]):''}</span></label>`).join('')+`<h3 style="margin:18px 0 0">My script 🎤</h3><div class="script" id="script"></div>`,filled()>=5);
+  const upd=()=>{const s=text();$('#script').textContent=s?('Hello! '+s+' Bye for now!'):'Your sentences will appear here.';if(filled()>=5)unlock()};
+  $('#task').addEventListener('input',e=>{const i=e.target.dataset.i;if(i===undefined)return;saved[i]=e.target.value;store.set(key,saved);upd()});
+  upd();
+}
+function speak(t){
+  const sentKey='s2-'+M.id;
+  shell(head(t)+`<ol class="steps">${t.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><label class="wl" style="font-weight:800"><input type="checkbox" id="sent" style="width:26px;min-height:26px;flex:none" ${store.get(sentKey)?'checked':''}> I sent my voice message!</label>`,!!store.get(sentKey));
+  $('#sent').onchange=e=>{store.set(sentKey,e.target.checked);$('#next').disabled=!e.target.checked};
+}
+function finish(){
+  const firstTime=!store.get('d2-'+M.id);
+  store.set('d2-'+M.id,true);store.set('p2-'+M.id,null);
+  if(firstTime){const w=store.get('w2-'+M.id)||{};logEv('mission done',Object.values(w).filter(Boolean).join(' | '))}
+  queueSave(true);
+  $('#app').innerHTML=`<header class="top"><div class="wrap"><a href="#">← Missions</a><h1 style="margin-top:10px">${esc(M.title)}</h1><div class="dots">${M.tasks.map(()=>'<span class="on"></span>').join('')}</div></div></header><main class="wrap"><div class="card center"><div class="big" aria-hidden="true">🏆</div><h2 style="margin-top:10px">Mission complete!</h2><p style="font-size:20px">You earned <b>+${M.xp} XP</b>. Your teacher will add it to your quest after listening to your message.</p><p class="tr">Görev tamam! Bu sayfa ilerlemeni bu cihazda saklar. Öğretmenin sesli mesajını dinledikten sonra XP’ni panele ekleyecek.</p><a href="#" class="xp" style="display:inline-block;text-decoration:none;margin-top:8px">Back to missions</a></div></main>`;
+}
+const snd={a:null,play(src){try{if(this.a)this.a.pause();this.a=new Audio(src);this.a.play().catch(()=>{})}catch(e){}}};
+function words(t){
+  const s=st[step]||(st[step]={heard:[]});
+  const all=()=>s.heard.length>=t.words.length;
+  shell(head(t)+`<div class="wgrid">${t.words.map((w,i)=>`<button class="wcard ${s.heard.includes(i)?'heard':''}" data-i="${i}"><span class="e" aria-hidden="true">${w[1]}</span><b>${esc(w[0])}</b><span class="spk">🔊</span></button>`).join('')}</div><p class="msg ok" id="msg">${all()?'Great! You know 10 new words! 🎉':''}</p>`,all());
+  $('#task').addEventListener('click',e=>{const b=e.target.closest('.wcard');if(!b)return;const i=+b.dataset.i;snd.play(t.words[i][2]);if(!s.heard.includes(i)){s.heard.push(i);b.classList.add('heard')}if(all()){$('#msg').textContent='Great! You know 10 new words! 🎉';unlock()}});
+}
+function listenpick(t){
+  const s=st[step]||(st[step]={i:0,done:0});
+  const render=()=>{
+    if(s.done>=t.items.length){shell(head(t)+'<div class="big" aria-hidden="true">🌟</div><p class="msg ok center">All correct! Super listening!</p>',true);return}
+    const it=t.items[s.i];
+    shell(head(t)+`<p class="q">Word ${s.i+1} of ${t.items.length}</p><div class="center" style="margin:10px 0 16px"><button class="go" id="hear" style="min-width:200px">🔊 Listen</button></div><div class="opts pick">${it.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="e" style="font-size:44px" aria-hidden="true">${o[1]}</span><span class="sr">${esc(o[0])}</span></button>`).join('')}</div><p class="msg" id="msg"></p>`,false);
+    $('#hear').onclick=()=>snd.play(it.audio);
+    $('#task').querySelector('.pick').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+      if(+b.dataset.j===it.a){b.classList.add('right');b.querySelector('.sr').className='';$('#msg').className='msg ok';$('#msg').textContent='Yes! '+it.o[it.a][0]+' ✔';setTimeout(()=>{s.done++;s.i++;render()},900)}
+      else{miss();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');$('#msg').className='msg';$('#msg').textContent='Try again! Listen one more time 🔊'}});
+  };render();
+}
+function learn(t){
+  shell(head(t)+t.points.map((p,i)=>`<div class="lp"><b>${esc(p[0])}</b><p>${esc(p[1])}</p><q>${esc(p[2])}${p[3]?` <button class="spkb" data-a="${i}" aria-label="Listen">🔊</button>`:''}</q></div>`).join(''),true);
+  $('#task').addEventListener('click',e=>{const b=e.target.closest('.spkb');if(b)snd.play(t.points[+b.dataset.a][3])});
+}
+function truefalse(t){
+  const s=st[step]||(st[step]={ok:t.items.map(()=>false)});
+  shell(head(t)+`<div class="read">${esc(t.text)}</div>`+t.items.map((it,i)=>`<div class="tf" data-i="${i}"><span>${i+1}. ${esc(it[0])}</span><div class="b"><button data-v="1" class="${s.ok[i]&&it[1]?'right':''}">True ✓</button><button data-v="0" class="${s.ok[i]&&!it[1]?'right':''}">False ✗</button></div></div>`).join('')+`<p class="msg ok" id="msg" style="margin-top:14px">${s.ok.every(Boolean)?'Great reading! 🎉':''}</p>`,s.ok.every(Boolean));
+  $('#task').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const row=b.closest('.tf'),i=+row.dataset.i;if(s.ok[i])return;
+    if((b.dataset.v==='1')===t.items[i][1]){s.ok[i]=true;b.classList.add('right');if(s.ok.every(Boolean)){$('#msg').textContent='Great reading! 🎉';unlock()}}
+    else{miss();b.style.animation='shake .3s';setTimeout(()=>b.style.animation='',320)}});
+}
+function order(t){
+  const s=st[step]||(st[step]={i:0,picked:[],pool:shuffle(t.items[0].map((w,k)=>k)),done:0});
+  const render=()=>{
+    const all=s.done===t.items.length;
+    if(all){shell(head(t)+t.items.map(it=>`<div class="ans ok">${it.map(w=>`<button disabled>${esc(w)}</button>`).join('')}</div>`).join('')+'<p class="msg ok">Super builder! 🎉</p>',true);return}
+    const it=t.items[s.i];
+    shell(head(t)+`<p class="q">Sentence ${s.i+1} of ${t.items.length}</p><div class="ans" id="ans">${s.picked.map((k,n)=>`<button data-back="${n}">${esc(it[k])}</button>`).join('')}</div><div class="chips">${s.pool.map((k,n)=>`<button data-take="${n}">${esc(it[k])}</button>`).join('')}</div><p class="msg" id="msg"></p>`,false);
+    $('#task').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.take!==undefined){s.picked.push(s.pool.splice(+b.dataset.take,1)[0])}
+      else if(b.dataset.back!==undefined){s.pool.push(s.picked.splice(+b.dataset.back,1)[0])}
+      else return;
+      if(s.pool.length===0){
+        const ok=s.picked.map(k=>it[k]).join(' ')===it.join(' ');
+        if(ok){s.done++;s.i++;if(s.i<t.items.length){s.picked=[];s.pool=shuffle(t.items[s.i].map((w,k)=>k))}render();return}
+        miss();render();$('#ans').style.animation='shake .3s';$('#msg').textContent='Almost! Tap a word to take it back and try again.';return}
+      render()});
+  };render();
+}
+function draw(){
+  if(!M)return home();
+  if(step>=M.tasks.length)return finish();
+  const t=M.tasks[step];({listen,match,fill,write,speak,learn,truefalse,order,words,listenpick})[t.type](t);
+  scrollTo(0,0);
+}
+function route(){
+  const id=location.hash.slice(1);
+  M=D.missions.find(m=>m.id===id&&m.open)||null;step=0;st={};misses=M?(store.get('m2-'+M.id)||{}):{};
+  if(M){const p=store.get('p2-'+M.id);if(p&&typeof p.step==='number'&&p.step<M.tasks.length){step=p.step;st=p.st||{}}}
+  draw();
+}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const b=e.target.closest('.restart');if(b)restart(b.dataset.r)});
+const autosave=()=>setTimeout(()=>{if(M&&step<M.tasks.length){store.set('p2-'+M.id,{step,st});queueSave()}},0);
+document.addEventListener('click',autosave);document.addEventListener('input',autosave);
+route();
+(async()=>{await flushPending();if(await pull())route()})();
+}
+</script></body></html>
