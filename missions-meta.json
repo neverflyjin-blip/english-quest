@@ -39,5 +39,62 @@
     "title": "Send your voice message"
    }
   ]
+ },
+ "m2": {
+  "title": "Mission 2 · Colours, numbers and me",
+  "tasks": [
+   {
+    "type": "words",
+    "title": "Colours"
+   },
+   {
+    "type": "listenpick",
+    "title": "Listen: which colour?"
+   },
+   {
+    "type": "listenpick",
+    "title": "Listen: which number?"
+   },
+   {
+    "type": "words",
+    "title": "Feelings"
+   },
+   {
+    "type": "learn",
+    "title": "Mini lesson: am · is · are"
+   },
+   {
+    "type": "fill",
+    "title": "am, is or are?"
+   },
+   {
+    "type": "order",
+    "title": "Sentence builder"
+   },
+   {
+    "type": "listen",
+    "title": "Leo’s family"
+   },
+   {
+    "type": "words",
+    "title": "My look"
+   },
+   {
+    "type": "learn",
+    "title": "Mini lesson: have got · has got"
+   },
+   {
+    "type": "truefalse",
+    "title": "Read: Meet Mia"
+   },
+   {
+    "type": "write",
+    "title": "Now it’s YOUR turn"
+   },
+   {
+    "type": "speak",
+    "title": "Send your voice message"
+   }
+  ]
  }
 }
