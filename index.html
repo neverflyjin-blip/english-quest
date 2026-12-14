@@ -99,14 +99,16 @@ audio{width:100%;margin:6px 0 16px}
 const D=JSON.parse(document.getElementById('data').textContent);
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const PREV=new URLSearchParams(location.search).has('preview');const PX=PREV?'pv-':'';
+const store={get(k){try{return JSON.parse(localStorage.getItem(PX+k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(PX+k,JSON.stringify(v))}catch(e){}}};
 let M=null,step=0,st={};
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const isOpen=m=>m.open&&(!m.opens||todayStr()>=m.opens);
+const isOpen=m=>PREV?true:m.open&&(!m.opens||todayStr()>=m.opens);
 const API=(window.EQ_API||'').trim();
 const params=new URLSearchParams(location.search);
-let KEY=params.get('s')||store.get('eq-key')||'';
-if(params.get('s'))store.set('eq-key',KEY);
+let KEY=PREV?'':(params.get('s')||store.get('eq-key')||'');
+if(params.get('s')&&!PREV)store.set('eq-key',KEY);
+if(PREV)document.addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#1e293b;color:#fff;font:14px Arial,sans-serif;padding:8px 12px;display:flex;gap:10px;justify-content:center;align-items:center';b.innerHTML='👀 Öğretmen önizlemesi · hiçbir şey kaydedilmez <button style="font:inherit;color:#1e293b;background:#fff;font-weight:bold;border:0;border-radius:8px;padding:4px 10px;cursor:pointer">Sıfırla</button>';b.querySelector('button').onclick=()=>{Object.keys(localStorage).filter(k=>k.startsWith('pv-')).forEach(k=>localStorage.removeItem(k));location.hash='';location.reload()};document.body.appendChild(b);document.body.style.paddingBottom='48px'});
 let misses={},evq=[],saveT=null,saveState='';
 function miss(){if(!M)return;misses[step]=(misses[step]||0)+1;store.set('m2-'+M.id,misses)}
 function logEv(event,detail){if(!M)return;evq.push({step,task:(M.tasks[step]||{}).type||'',event,detail:detail||''})}
