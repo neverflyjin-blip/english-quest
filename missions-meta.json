@@ -112,5 +112,58 @@
     "title": "Send your voice message"
    }
   ]
+ },
+ "m3": {
+  "title": "Extra · Me and my mum: I am → she is",
+  "tasks": [
+   {
+    "type": "learn",
+    "title": "The secret question: Who?"
+   },
+   {
+    "type": "match",
+    "title": "Who is it? he, she, it or they?"
+   },
+   {
+    "type": "learn",
+    "title": "The change: I → she / he"
+   },
+   {
+    "type": "fill",
+    "title": "am, is or are?"
+   },
+   {
+    "type": "fill",
+    "title": "have got or has got?"
+   },
+   {
+    "type": "fill",
+    "title": "my, his or her?"
+   },
+   {
+    "type": "fill",
+    "title": "Change it! I → she"
+   },
+   {
+    "type": "truefalse",
+    "title": "Grammar detective"
+   },
+   {
+    "type": "order",
+    "title": "Sentence builder"
+   },
+   {
+    "type": "listen",
+    "title": "Leo’s mum and dad"
+   },
+   {
+    "type": "write",
+    "title": "My mum and my dad"
+   },
+   {
+    "type": "speak",
+    "title": "Send your voice message"
+   }
+  ]
  }
 }
