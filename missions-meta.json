@@ -165,5 +165,62 @@
     "title": "Send your voice message"
    }
   ]
+ },
+ "m4": {
+  "title": "Mission 3 · My clothes · Whose is it?",
+  "tasks": [
+   {
+    "type": "words",
+    "title": "Clothes"
+   },
+   {
+    "type": "listenpick",
+    "title": "Listen: which one?"
+   },
+   {
+    "type": "learn",
+    "title": "Rule: colour first · two legs → are"
+   },
+   {
+    "type": "fill",
+    "title": "is or are?"
+   },
+   {
+    "type": "order",
+    "title": "Colour + clothes"
+   },
+   {
+    "type": "learn",
+    "title": "Rule: is wearing = giyiyor"
+   },
+   {
+    "type": "listen",
+    "title": "Mia’s party"
+   },
+   {
+    "type": "learn",
+    "title": "Rule: Whose? · ’s"
+   },
+   {
+    "type": "fill",
+    "title": "Add ’s!"
+   },
+   {
+    "type": "truefalse",
+    "title": "Read: At the party"
+   },
+   {
+    "type": "truefalse",
+    "title": "Grammar detective"
+   },
+   {
+    "type": "write",
+    "title": "My favourite clothes"
+   },
+   {
+    "type": "speak",
+    "title": "Fashion show voice message"
+   }
+  ]
  }
 }
