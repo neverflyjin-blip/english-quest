@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Lesson 2 · Listening</title>
+<style>
+body{margin:0;background:#FFF8EC;color:#1D2B4F;font:20px/1.4 Arial,Helvetica,sans-serif}
+main{max-width:900px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:34px;margin:0 0 4px}h2{font-size:24px;margin:28px 0 10px}
+p.tip{color:#4A5568;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+button{font:inherit;font-weight:700;color:#1D2B4F;background:#fff;border:3px solid #1D2B4F;border-radius:18px;padding:16px 12px;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 4px 0 #1D2B4F}
+button:active,button.on{transform:translateY(3px);box-shadow:0 1px 0 #1D2B4F;background:#FFD23F}
+.n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#1D2B4F;color:#FFF8EC;flex:none}
+</style></head><body><main>
+<h1>Lesson 2 · Listening 🎧</h1>
+<p class="tip">Tap a button to play. Each sentence is said twice.</p>
+<h2>Examples</h2>
+<div class="grid" id="ex"></div>
+<h2>-teen or -ty?</h2>
+<div class="grid" id="p"></div>
+<h2>Listen and write: number + colour</h2>
+<div class="grid" id="q"></div>
+</main>
+<script>
+const a=new Audio();
+function add(id,files){const g=document.getElementById(id);files.forEach((f,i)=>{const b=document.createElement('button');b.innerHTML=`<span class="n">${i+1}</span> Play`;b.onclick=()=>{document.querySelectorAll('button.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');a.src='audio/'+f+'.mp3';a.play()};g.appendChild(b)})}
+a.onended=()=>document.querySelectorAll('button.on').forEach(x=>x.classList.remove('on'));
+add('ex',['l2-ex1','l2-ex2','l2-ex3']);
+add('p',['l2-p1','l2-p2','l2-p3','l2-p4','l2-p5','l2-p6']);
+add('q',['l2-q1','l2-q2','l2-q3','l2-q4','l2-q5','l2-q6','l2-q7','l2-q8']);
+</script></body></html>
