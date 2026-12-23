@@ -194,6 +194,14 @@
     "title": "Rule: is wearing = giyiyor"
    },
    {
+    "type": "learn",
+    "title": "Rule: there is · there are"
+   },
+   {
+    "type": "fill",
+    "title": "there is or there are?"
+   },
+   {
     "type": "listen",
     "title": "Mia’s party"
    },
@@ -214,12 +222,65 @@
     "title": "Grammar detective"
    },
    {
+    "type": "truefalse",
+    "title": "Read: Can goes to a party"
+   },
+   {
     "type": "write",
     "title": "My favourite clothes"
    },
    {
     "type": "speak",
     "title": "Fashion show voice message"
+   }
+  ]
+ },
+ "m5": {
+  "title": "Extra 2 · Grammar gym: have got · has got · there is · there are",
+  "tasks": [
+   {
+    "type": "learn",
+    "title": "The logic: have got or there is?"
+   },
+   {
+    "type": "match",
+    "title": "Who? → have or has?"
+   },
+   {
+    "type": "fill",
+    "title": "have got or has got?"
+   },
+   {
+    "type": "fill",
+    "title": "there is or there are?"
+   },
+   {
+    "type": "fill",
+    "title": "Mix it! Which one?"
+   },
+   {
+    "type": "fill",
+    "title": "Change it! I → she / he"
+   },
+   {
+    "type": "order",
+    "title": "Sentence builder"
+   },
+   {
+    "type": "truefalse",
+    "title": "Grammar detective"
+   },
+   {
+    "type": "listen",
+    "title": "Leo’s room"
+   },
+   {
+    "type": "write",
+    "title": "My room"
+   },
+   {
+    "type": "speak",
+    "title": "Send your voice message"
    }
   ]
  }
